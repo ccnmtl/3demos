@@ -199,7 +199,7 @@
 <article {hidden}>
     <p>
         Suppose we have a curve <M s="C" /> in space parameterized by a smooth function
-        <M s={`\\mathbf{r}(t)`} /> for <M s="a \\leq t \\leq b" /> and we wish
+        <M s={`\\mathbf{r}(t)`} /> for <M s="a \leq t \leq b" /> and we wish
         to know how long it is. That is, we want to compute the
         <b>arc length</b> of <M s="C" />.
     </p>
@@ -249,7 +249,7 @@
     />
 
     <p>
-        where <M s={'\\Delta t = \\frac{b - a}{N} \\).'} />.
+        where <M s="\Delta t = \frac{b - a}{N}" />.
     </p>
 
     <p>Thus we can approximate arc length as</p>

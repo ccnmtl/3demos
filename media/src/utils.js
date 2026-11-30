@@ -1724,16 +1724,16 @@ function blockGeometry(f, a, b, c, d, M = 5, N = 5, s = 0.5, t = 0.5) {
     }
 
     let dx = (B - A) / N;
-    let comp;
 
     switch (typeof c) {
         case 'number':
             C = () => c;
             break;
-        case 'string':
-            comp = math.parse(c).compile();
-            C = (x) => comp.evaluate({ x });
+        case 'string': {
+            const compiled = math.parse(c).compile();
+            C = (x) => compiled.evaluate({ x });
             break;
+        }
         case 'function':
             C = c;
             break;
@@ -1744,10 +1744,11 @@ function blockGeometry(f, a, b, c, d, M = 5, N = 5, s = 0.5, t = 0.5) {
         case 'number':
             D = () => d;
             break;
-        case 'string':
-            comp = math.parse(d).compile();
-            D = (x) => comp.evaluate({ x });
+        case 'string': {
+            const compiled = math.parse(d).compile();
+            D = (x) => compiled.evaluate({ x });
             break;
+        }
         case 'function':
             D = d;
             break;

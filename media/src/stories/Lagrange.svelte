@@ -418,7 +418,7 @@
         </p>
     </div>
     <div class="container">
-        <M s="f(x,y,z) = \\," /><InputChecker
+        <M s="f(x,y,z) = \," /><InputChecker
             value={desideratumString}
             checker={chickenParms}
             name="target"
@@ -430,7 +430,7 @@
     </div>
     <p>subject to the constraint</p>
     <div class="container">
-        <M s="g(x,y,z) = \\," />
+        <M s="g(x,y,z) = \," />
         <InputChecker
             value={currentSurface.params.g}
             checker={chickenParms}
@@ -439,7 +439,7 @@
             cleared={(val) => {
                 currentSurface.params.g = val;
             }}
-        /><M s="\\,= 0" />
+        /><M s="\,= 0" />
     </div>
     <hr />
     <div>
@@ -463,7 +463,7 @@
     {#if boxesVisible}
         <div class="container between">
             <label>
-                <span><M s="n = \\;" /></span>
+                <span><M s="n = \;" /></span>
                 <input
                     type="range"
                     name=""
