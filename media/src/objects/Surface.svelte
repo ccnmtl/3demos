@@ -200,15 +200,12 @@
         ];
     });
 
-    // compile (in the math.js sense) each expression once they change
-    // and thus have been cleared
     $effect(() => {
-        // console.log('parm compile');
+        // Track formula and bound changes before entering the untracked rebuild.
+        const position = xyz;
+        const domain = abcd;
 
-        // React on changes here.
-        // const { a, b, c, d, x, y, z } = params;
-
-        untrack(updateSurface);
+        untrack(() => updateSurface(position, domain));
     });
 
     let isDynamic = $derived(
@@ -304,16 +301,11 @@
         render();
     });
 
-    const updateSurface = function () {
-        // const { t0, t1 } = params;
-        // const time = t0
-        //     ? math.evaluate(t0) + tau * (math.evaluate(t1) - math.evaluate(t0))
-        //     : 0;
-
+    const updateSurface = function (position, domain) {
         const geometry = new ParametricGeometry(
             (u, v, vec) => {
-                const [U, V] = abcd(u, v);
-                xyz(U, V, vec, tVal);
+                const [U, V] = domain(u, v);
+                position(U, V, vec, tVal);
             },
             nX || 30,
             nX || 30,
