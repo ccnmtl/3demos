@@ -59,7 +59,7 @@ tqdm==4.70.0
 trio==0.35.0
 trio-websocket==0.12.2
 Twisted==26.10.0
-txaio==26.6.1
+txaio==26.11.1
 typing_extensions==4.16.0
 urllib3==2.8.0
 webdriver-manager==4.1.0
